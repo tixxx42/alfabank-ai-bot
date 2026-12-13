@@ -1,0 +1,233 @@
+/*
+ * Наложение дизайн-системы на разметку Streamlit (1.68).
+ * Геометрия и цвета — токены из tokens.css; параметры чата — компонент Chat библиотеки
+ * Web Corp Components (ds-ai-hub: products/ab/components/chat): пузырь 20 / 12×16,
+ * входящее сообщение — белое с обводкой цвета вторичной поверхности, исходящее — на ней.
+ */
+
+.stApp {
+    font-family: var(--font-family-alfasans);
+    color: var(--color-light-text-primary);
+    background-color: var(--color-light-base-bg-primary);
+}
+.stApp [data-testid="stMarkdownContainer"] { color: var(--color-light-text-primary); }
+.stApp [data-testid="stMarkdownContainer"] p { letter-spacing: -0.24px; }
+
+/* Без панели инструментов: в демо она не нужна. Шапка возвращается, когда сайдбар свёрнут, —
+   иначе его не открыть (то же делает блок @media для узкого экрана) */
+[data-testid="stHeader"] { display: none; }
+.stApp:has(section[data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stHeader"] { display: flex; }
+.stApp:has(section[data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stMainBlockContainer"] { padding-top: 4.5rem; }
+
+/* --- Сайдбар: поверхность второго уровня (ширину 300 задаёт Streamlit инлайн-стилем) --- */
+section[data-testid="stSidebar"] {
+    background-color: var(--color-light-base-bg-secondary);
+    border-right: 1px solid var(--color-light-border-secondary);
+}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { background: none; }
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding: var(--gap-8) var(--gap-20) var(--gap-20); }
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] { background: none; height: 2.25rem; }
+section[data-testid="stSidebar"] .ds-title { display: flex; align-items: center; gap: var(--gap-8); }
+.ds-logo {  /* знак ассистента — акцентный круг, брендированный элемент */
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--border-radius-circle);
+    background-color: var(--color-light-accent-primary);
+}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: var(--gap-12); }
+section[data-testid="stSidebar"] [data-testid="stDivider"] { margin: var(--gap-4) 0; }
+section[data-testid="stSidebar"] hr { border-color: var(--color-light-border-primary); }
+section[data-testid="stSidebar"] .ds-badge + .ds-caption { margin-top: var(--gap-2); }
+
+/* Select — на десктопе размер 56 (mobile — 48, в блоке @media), скругление 10, обводка 1.
+   Лейбл внешний: плавающий внутренний лейбл библиотеки Streamlit не воспроизводит */
+.stApp [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p {
+    font: 400 13px/16px var(--font-family-alfasans);
+    color: var(--color-light-text-secondary);
+}
+.stApp [data-testid="stSelectbox"] > div:last-child > div {
+    min-height: var(--size-m-height);
+    border-radius: var(--border-radius-10);
+    background-color: var(--color-light-base-bg-primary);
+    border: 1px solid var(--color-light-border-primary);
+}
+.stApp [data-testid="stSelectbox"] input {
+    height: auto;
+    align-self: stretch;
+    padding: 0 var(--gap-12);
+    font: 400 16px/24px var(--font-family-alfasans);
+    color: var(--color-light-text-primary);
+}
+.stApp [data-testid="stSelectbox"] > div:last-child > div button { align-self: center; color: var(--color-light-graphic-secondary); }
+
+/* --- Кнопки: виды primary / secondary / text библиотеки Button --- */
+.stApp [data-testid="stButton"] > button {
+    min-height: var(--size-s-height);
+    padding: 0 var(--gap-24);
+    border-radius: var(--border-radius-10);
+    border: 1px solid transparent;
+    font: 500 16px/20px var(--font-family-alfasans);
+    letter-spacing: -0.05px;
+    transition: background 0.2s ease, border 0.2s ease, color 0.2s ease;
+}
+.stApp [data-testid="stButton"] > [data-testid="stBaseButton-primary"] {
+    background-color: var(--color-light-accent-secondary);
+    color: var(--color-light-text-primary-inverted);
+}
+.stApp [data-testid="stButton"] > [data-testid="stBaseButton-primary"]:hover {
+    background-color: var(--color-light-accent-secondary-hover);
+    color: var(--color-light-text-primary-inverted);
+}
+.stApp [data-testid="stButton"] > [data-testid="stBaseButton-secondary"] {
+    background-color: var(--color-light-neutral-translucent-300);
+    color: var(--color-light-text-primary);
+}
+.stApp [data-testid="stButton"] > [data-testid="stBaseButton-secondary"]:hover {
+    background-color: var(--color-light-neutral-translucent-300-hover);
+    color: var(--color-light-text-primary);
+}
+.stApp [data-testid="stButton"] > [data-testid="stBaseButton-tertiary"] {
+    background-color: transparent;
+    color: var(--color-light-text-primary);
+}
+.stApp [data-testid="stButton"] > [disabled] { opacity: 0.4; }  /* disabled-states: полупрозрачность, без смены цвета */
+.stApp [data-testid="stVerticalBlock"][class*="st-key-sidebar-actions"] [data-testid="stButton"] > button { width: 100%; }
+
+/* --- Основная область --- */
+.stApp [data-testid="stMainBlockContainer"] { max-width: 768px; padding-top: var(--gap-32); }
+.stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] { gap: var(--gap-12); }
+.stApp hr { border-color: var(--color-light-border-secondary); }
+
+/* Примеры вопросов — кнопки размера 40, переносятся строкой.
+   st.container(key=…) ставит класс st-key-<ключ> на свой вертикальный блок */
+.stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"][class*="st-key-chips"] { flex-direction: row; flex-wrap: wrap; gap: var(--gap-8); }
+.stApp [data-testid="stVerticalBlock"][class*="st-key-chips"] [data-testid="stButton"] > button {
+    min-height: var(--size-xs-height);
+    padding: 0 var(--gap-20);
+    font: 500 14px/20px var(--font-family-alfasans);
+    letter-spacing: 0.07px;
+}
+
+/* --- Чат --- */
+.stApp [data-testid="stChatMessage"] {
+    padding: 0;
+    gap: var(--gap-8);
+    background: none;
+    align-items: flex-start;
+}
+.stApp [data-testid="stChatMessageAvatarAssistant"],
+.stApp [data-testid="stChatMessageAvatarUser"] {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    margin-top: 0;
+    border-radius: var(--border-radius-circle);
+    background-color: var(--color-light-accent-primary);
+    color: var(--color-static-text-primary-inverted);
+    font-size: 22px;
+}
+.stApp [data-testid="stChatMessageAvatarUser"] { display: none; }
+.stApp [data-testid="stChatMessageContent"] { flex: 1; min-width: 0; margin: 0; }
+.stApp [data-testid="stChatMessageContent"] [data-testid="stVerticalBlock"] { gap: var(--gap-4); }  /* соседние пузыри — через 4 */
+
+/* Входящее сообщение: белый пузырь с обводкой 2 цвета вторичной поверхности */
+[data-testid="stVerticalBlock"][class*="st-key-bubble"] {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 20px;
+    padding: var(--gap-12) var(--gap-16);
+    background-color: var(--color-light-base-bg-primary);
+    border: 2px solid var(--color-light-base-bg-secondary);
+    gap: var(--gap-12);
+}
+/* Исходящее сообщение: на вторичной поверхности, прижато вправо */
+[data-testid="stVerticalBlock"][class*="st-key-outgoing"] {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 20px;
+    padding: var(--gap-12) var(--gap-16);
+    margin-left: auto;
+    background-color: var(--color-light-base-bg-secondary);
+}
+[class*="st-key-bubble"] [data-testid="stMarkdownContainer"],
+[class*="st-key-outgoing"] [data-testid="stMarkdownContainer"] { margin: 0; }
+[class*="st-key-bubble"] p,
+[class*="st-key-outgoing"] p { margin: 0; font-size: 16px; line-height: 20px; letter-spacing: -0.24px; }
+[class*="st-key-bubble"] p + p { margin-top: var(--gap-4); }
+
+/* Раскрытия «Как получен ответ» — без рамки, заголовок как текст действия */
+.stApp [data-testid="stExpander"] details { border: 0; background: none; }
+.stApp [data-testid="stExpander"] summary { padding: var(--gap-6) 0; border-radius: 0; }
+.stApp [data-testid="stExpander"] summary:hover,
+.stApp [data-testid="stExpander"] summary:focus { background: none; }
+.stApp [data-testid="stExpander"] summary:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+.stApp [data-testid="stExpander"] summary [data-testid="stMarkdownContainer"] p { font: 500 14px/18px var(--font-family-alfasans); letter-spacing: 0.07px; }
+.stApp [data-testid="stExpander"] [data-testid="stExpanderDetails"] { padding: 0 0 var(--gap-8); }
+.stApp [data-testid="stExpander"] [data-testid="stVerticalBlock"] { gap: var(--gap-8); }
+.stApp [data-testid="stCode"] { margin: 0; }
+.stApp [data-testid="stCode"] pre {
+    border-radius: var(--border-radius-12);
+    background-color: var(--color-light-base-bg-secondary);
+    padding: var(--gap-12);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-light-text-primary);
+}
+.stApp [data-testid="stCode"] code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Индикатор «готовлю ответ» */
+.stApp [data-testid="stStatusWidget"] { border: 0; background: none; padding: 0; box-shadow: none; }
+.stApp [data-testid="stStatusWidget"] > [data-testid="stVerticalBlock"] { gap: var(--gap-4); }
+
+/* --- Поле ввода: Input размера 56 --- */
+.stApp [data-testid="stBottom"] { background: none; }
+.stApp [data-testid="stBottom"] > div { background-color: var(--color-light-base-bg-primary); }
+.stApp [data-testid="stBottomBlockContainer"] { max-width: 768px; padding: var(--gap-12) var(--gap-16) var(--gap-16); background: none; }
+/* У Streamlit под полем ввода вторая строка с кнопкой отправки: рамка контейнера убирается, строка ложится на поле.
+   Строка сжимается до ширины кнопки и пропускает клики — иначе она невидимо накрывает всё поле и не даёт поставить в него курсор */
+.stApp [data-testid="stChatInput"] > div { padding: 0; border: 0; background: none; border-radius: 0; }
+.stApp [data-testid="stChatInput"] > div > div { gap: 0; }
+.stApp [data-testid="stChatInput"] > div > div > div:last-child {
+    position: absolute;
+    top: var(--gap-8);
+    right: var(--gap-8);
+    z-index: 1;
+    width: auto;
+    pointer-events: none;
+}
+.stApp [data-testid="stChatInput"] > div > div > div:last-child > * { pointer-events: none; }
+.stApp [data-testid="stChatInput"] > div > div > div:last-child button { pointer-events: auto; }  /* сами кнопки кликабельны, углы вокруг круглой кнопки — это поле */
+.stApp [data-testid="stChatInputTextArea"] {
+    min-height: var(--size-m-height);  /* высоту задаёт Streamlit по длине текста: минимум 56, дальше поле растёт */
+    box-sizing: border-box;
+    padding: 0 56px 0 var(--gap-16);
+    border-radius: var(--border-radius-10);
+    border: 1px solid var(--color-light-border-primary);
+    background-color: var(--color-light-base-bg-primary);
+    color: var(--color-light-text-primary);
+    font: 400 16px/24px var(--font-family-alfasans);
+    letter-spacing: -0.24px;
+    box-shadow: none;
+}
+.stApp [data-testid="stChatInputTextArea"]:focus { border-color: var(--focus-color); }
+.stApp [data-testid="stChatInputTextArea"]::placeholder { color: var(--color-light-text-secondary); }
+.stApp [data-testid="stChatInputSubmitButton"] {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-circle);
+    background-color: var(--color-light-accent-secondary);
+    color: var(--color-light-text-primary-inverted);
+}
+.stApp [data-testid="stChatInputSubmitButton"]:hover { background-color: var(--color-light-accent-secondary-hover); }
+
+/* --- Узкий экран (< 1024 — мобильный контекст по core/web/setup.md): сайдбар превращается в шторку --- */
+@media (max-width: 1023px) {
+    [data-testid="stHeader"] { display: flex; }  /* сайдбар-шторку открывает кнопка в шапке */
+    .stApp [data-testid="stSelectbox"] > div:last-child > div { min-height: var(--size-s-height); }  /* Select размера 48 */
+    .stApp [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p { font: 400 14px/20px var(--font-family-alfasans); letter-spacing: -0.08px; }
+    .stApp [data-testid="stMainBlockContainer"] { padding: 4.5rem var(--gap-20) 0; }
+    .stApp [data-testid="stBottomBlockContainer"] { padding: var(--gap-12) var(--gap-20) var(--gap-16); }
+}

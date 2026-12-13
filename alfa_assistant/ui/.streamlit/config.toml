@@ -1,0 +1,16 @@
+# Настройки демо-чата в дизайн-системе Альфа-Банка: читаются при запуске `streamlit run alfa_assistant/ui/app.py`
+# (alfa-demo задаёт то же флагами). Цвета темы — токены из ui/ds/tokens.css.
+# Обводки полей задаёт ui/ds/streamlit.css: опции темы для них в Streamlit нет.
+
+[client]
+toolbarMode = "minimal"  # без кнопки «Deploy» в углу
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#EF3124"             # accent-primary — фирменный красный
+backgroundColor = "#FFFFFF"          # base-bg-primary — белый экран
+secondaryBackgroundColor = "#F2F3F5" # base-bg-secondary — сайдбар и вторичные поверхности
+textColor = "#131316"                # text-primary на белом фоне

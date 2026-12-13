@@ -1,0 +1,80 @@
+/*
+ * Типографика Alfa Interface Sans — числовые параметры из ds-ai-hub:
+ * core/web/tokens/typography/typography_web_alfasans.json (кегль / интерлиньяж / вес / трекинг).
+ * Выбор групп и вариантов — core/common/tokens/typography.md.
+ * Гарнитура не распространяется публично: если она не установлена, работает системный запасной стек
+ * из переменной --font-family-alfasans (как и предписывает пакет vars).
+ */
+
+.ds-headline-medium { font: 700 30px/36px var(--font-family-alfasans); letter-spacing: 0.1px; }   /* headline-system_medium */
+.ds-headline-small { font: 700 22px/26px var(--font-family-alfasans); letter-spacing: 0.2px; }    /* headline-system_small */
+.ds-headline-xsmall { font: 700 18px/22px var(--font-family-alfasans); letter-spacing: 0.38px; }  /* headline-system_xsmall */
+.ds-paragraph-primary-medium { font: 400 16px/24px var(--font-family-alfasans); letter-spacing: -0.24px; }
+.ds-paragraph-primary-small { font: 400 14px/20px var(--font-family-alfasans); letter-spacing: -0.08px; }
+.ds-component-primary { font: 400 16px/20px var(--font-family-alfasans); letter-spacing: -0.24px; }      /* текст в пузыре сообщения */
+.ds-component-secondary { font: 400 14px/18px var(--font-family-alfasans); letter-spacing: -0.08px; }
+.ds-secondary-large { font: 400 13px/16px var(--font-family-alfasans); letter-spacing: 0; }
+.ds-secondary-medium { font: 400 12px/16px var(--font-family-alfasans); letter-spacing: 0.06px; }
+.ds-action-primary { font: 500 16px/20px var(--font-family-alfasans); letter-spacing: -0.05px; }          /* текст кнопки 48 и 56 */
+.ds-action-secondary { font: 500 14px/20px var(--font-family-alfasans); letter-spacing: 0.07px; }         /* текст кнопки 40 */
+.ds-caps { font: 500 12px/16px var(--font-family-alfasans); letter-spacing: 1.25px; text-transform: uppercase; }
+
+/* Роли текста в демо */
+.ds-title { color: var(--color-light-text-primary); margin: 0; }
+.ds-caption { color: var(--color-light-text-secondary); font: 400 13px/16px var(--font-family-alfasans); margin: 0; }  /* secondary-large */
+.ds-lead { color: var(--color-light-text-secondary); font: 400 14px/20px var(--font-family-alfasans); letter-spacing: -0.08px; margin: 0; }  /* paragraph-primary-small */
+.ds-caption code, .ds-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    color: inherit;
+    background: none;
+    padding: 0;
+}
+
+/* Статусы — по StatusBadge: круг цвета статуса и подпись */
+.ds-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-8);
+    color: var(--color-light-text-primary);
+    font: 400 14px/18px var(--font-family-alfasans);  /* component-secondary */
+}
+.ds-badge i {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--border-radius-circle);
+    background: var(--color-light-status-positive);
+    color: var(--color-static-text-primary-inverted);
+    font: 700 11px/16px var(--font-family-alfasans);
+    font-style: normal;
+}
+.ds-badge[data-tone="attention"] i { background: var(--color-light-status-attention); }
+.ds-badge[data-tone="negative"] i { background: var(--color-light-status-negative); }
+
+/* Плашка-уведомление на приглушённом статусном фоне */
+.ds-note {
+    border-radius: var(--border-radius-12);
+    padding: var(--gap-12) var(--gap-16);
+    background: var(--color-light-status-muted-info);
+    color: var(--color-light-text-primary);
+}
+.ds-note[data-tone="attention"] { background: var(--color-light-status-muted-attention); }
+.ds-note[data-tone="negative"] { background: var(--color-light-status-muted-negative); }
+.ds-note p { margin: 0; }
+.ds-note p + p { margin-top: var(--gap-4); }
+.ds-note-raw { white-space: pre-wrap; font: 400 14px/20px var(--font-family-alfasans); letter-spacing: -0.08px; }  /* ответ модели, не прошедший проверку */
+
+/* Ход выполнения: шаги агента */
+.ds-step { color: var(--color-light-text-secondary); }
+.ds-step + .ds-step { margin-top: var(--gap-2); }
+.ds-step code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    color: var(--color-light-text-primary);
+    background: none;
+    padding: 0;
+}

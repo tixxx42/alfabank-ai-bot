@@ -1,0 +1,47 @@
+{
+  "_comment": "Комиссии и бесплатные лимиты по дебетовым картам. Суммы — в копейках, как в API. Цифры и источники сверены 2026-12-02 по публичным страницам банков; упрощения модели описаны в notes.",
+  "alfa_debit_basic": {
+    "bank": "Альфа-Банк",
+    "title": "Альфа-Карта (дебетовая)",
+    "source": "alfabank.ru/everyday/debit-cards/alfacard — страница карты и раздел «Частые вопросы»; alfabank.ru/help/t/corp/debitcards/alfacard (перевод по номеру карты)",
+    "as_of": "2026-12-02",
+    "notes": "Упрощения: комиссия сверх лимита считается от всей суммы операции, а не от превышения (формулировка «от суммы снятия»); условия для клиентов до 22 лет не учитываются. Перевод по номеру карты — 1,95% (мин. 30 ₽) по статье справочного центра; в PDF сборника тарифов эта строка не читалась — требует сверки перед показом банка.",
+    "transfers_other_bank_sbp": {"free_per_month": 10000000, "fee_percent_after": 0.5, "fee_min": 0, "fee_max": 150000},
+    "transfers_by_card_number": {"fee_percent": 1.95, "fee_min": 3000},
+    "cash_own_atm": {"free_per_month": 100000000, "fee_percent_after": 1.99, "fee_min": 0},
+    "cash_other_atm": {"free_per_month": 10000000, "fee_percent_after": 1.99, "fee_min": 19900}
+  },
+  "tbank_debit": {
+    "bank": "Т-Банк",
+    "title": "Дебетовая карта (Black)",
+    "source": "tbank.ru/cards/debit-cards/tinkoff-black/tariffs",
+    "as_of": "2026-12-02",
+    "notes": "Комиссия сверх лимита — только с суммы превышения. В чужих банкоматах бесплатно от 5 000 ₽ за операцию (до 100 000 ₽ за расчётный период); меньше 5 000 ₽ — 190 ₽.",
+    "transfers_other_bank_sbp": {"free_per_month": 10000000, "fee_percent_after": 0.5, "fee_min": 0, "fee_max": 150000, "on_excess_only": true},
+    "transfers_by_card_number": {"fee_percent": 1.5, "fee_min": 3000},
+    "cash_own_atm": {"free_per_month": 50000000, "fee_percent_after": 2, "fee_min": 19000, "on_excess_only": true},
+    "cash_other_atm": {"free_per_month": 10000000, "fee_percent_after": 2, "fee_min": 19000, "on_excess_only": true, "min_free_operation": 500000, "small_operation_fee": 19000}
+  },
+  "sber_debit": {
+    "bank": "СберБанк",
+    "title": "СберКарта (дебетовая)",
+    "source": "sberbank.ru — тарифы «СберКарта 3.0» с 01.07.2026 (п. 6.2 «Снятие наличных»); «Альбом тарифов. Денежные переводы» на 01.08.2026 (п. 2.2.3 и разд. 5)",
+    "as_of": "2026-12-02",
+    "notes": "В своих банкоматах комиссия сверх 1 млн ₽ — с превышения. В чужих банкоматах бесплатного лимита нет: 2%, но не менее 200 ₽.",
+    "transfers_other_bank_sbp": {"free_per_month": 10000000, "fee_percent_after": 0.5, "fee_min": 0, "fee_max": 150000},
+    "transfers_by_card_number": {"fee_percent": 2, "fee_min": 3000, "fee_max": 1000000},
+    "cash_own_atm": {"free_per_month": 100000000, "fee_percent_after": 2, "fee_min": 0, "on_excess_only": true},
+    "cash_other_atm": {"free_per_month": 0, "fee_percent": 2, "fee_min": 20000}
+  },
+  "vtb_debit": {
+    "bank": "Банк ВТБ",
+    "title": "Дебетовая карта ВТБ",
+    "source": "vtb.ru/tarify/chastnim-licam — разделы «Переводы» и «Снятие наличных в банкоматах в рублях РФ»",
+    "as_of": "2026-12-02",
+    "notes": "В своих банкоматах комиссия сверх 1 млн ₽ — с превышения. Для зарплатных и пенсионных клиентов ВТБ в чужих банкоматах бесплатно до 200 000 ₽ в месяц — в демо не моделируется. Перевод по номеру карты — лимит 500 000 ₽ на операцию.",
+    "transfers_other_bank_sbp": {"free_per_month": 30000000, "fee_percent_after": 0.5, "fee_min": 0, "fee_max": 150000},
+    "transfers_by_card_number": {"fee_percent": 2, "fee_min": 9900},
+    "cash_own_atm": {"free_per_month": 100000000, "fee_percent_after": 1.9, "fee_min": 0, "on_excess_only": true},
+    "cash_other_atm": {"free_per_month": 0, "fee_percent": 2, "fee_min": 30000}
+  }
+}
